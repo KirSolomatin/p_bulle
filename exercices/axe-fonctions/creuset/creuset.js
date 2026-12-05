@@ -1,5 +1,7 @@
 // @ts-check
 
+import { averageFragments, sumFragments } from "../fragments-energie/fragments";
+
 // TODO : importer sumFragments et averageFragments depuis ../fragments-energie/fragments.js
 
 /**
@@ -7,6 +9,8 @@
  */
 export function createFormula(name, ...ingredients) {
   // TODO
+  const obj = {name: name, ingredients: ingredients, energy: sumFragments(...ingredients)};
+  return obj;
 }
 
 /**

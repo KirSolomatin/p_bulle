@@ -12,9 +12,9 @@ import { formatResult } from "./messages";
 /**
  * 
  * @param {*} name nom
- * @param {*} base base
- * @param {*} bonus bonus
- * @returns {string} un message
+ * @param {number} base base
+ * @param {number} bonus bonus
+ * @returns {*} un message
  */
 export function createSynthesis(name, base, bonus = 0) {
   // TODO
