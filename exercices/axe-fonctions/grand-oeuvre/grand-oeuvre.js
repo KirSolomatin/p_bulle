@@ -83,25 +83,14 @@ export function previewStock(stock, recipe) {
 }
 
 /**
- * Réalise une recette plusieurs fois, tant que le stock le permet.La fonction réalise la recette jusqu'à `quantity` fois, **en s'arrêtant dès que le stock ne suffit plus**. Le stock est modifié.
-
-Elle retourne un objet bilan :
-
-| Propriété     | Contenu                                                                 |
-|---------------|-------------------------------------------------------------------------|
-| `crafted`     | nombre de recettes réellement réalisées                                 |
-| `totalEnergy` | somme de l'énergie des produits obtenus                                 |
-| `missing`     | ce qui manque **après** la production pour en réaliser une de plus      |
-
-```javascript
-const stock = { cristal: 5, soufre: 4 }
-
-craftBatch(stock, elixir, 10)
-// => { crafted: 2, totalEnergy: 80, missing: { cristal: 1 } }
-// stock vaut maintenant { cristal: 1, soufre: 2 }
-```
-
-Réutilisez `canCraft`, `craft` et `missingIngredients`. Aucune erreur ne doit être lancée.
+ * Réalise une recette plusieurs fois, tant que le stock le permet.
+ */
+/**
+ * 
+ * @param {*} stock ingrédients dispobibls 
+ * @param {*} recipe  ingrédients nécessaires
+ * @param {*} quantity qualité demandée
+ * @returns {object} bilan
  */
 export function craftBatch(stock, recipe, quantity) {
   // TODO
@@ -119,4 +108,6 @@ export function craftBatch(stock, recipe, quantity) {
  */
 export function batchReport(recipe, batch) {
   // TODO
+  let message = formatResult(`${recipe.name} x${batch.crafted}`, batch.totalEnergy);
+  return message;
 }

@@ -5,8 +5,8 @@
  */
 /**
  * 
- * @param {*} name nom
- * @param {*} value valeur
+ * @param {string} name nom
+ * @param {string} value valeur
  * @returns {string} un message
  */
 export function formatResult(name, value) {
