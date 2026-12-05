@@ -3,6 +3,13 @@
 /**
  * Formate un nom et une valeur dans un message.
  */
+/**
+ * 
+ * @param {*} name nom
+ * @param {*} value valeur
+ * @returns {string} un message
+ */
 export function formatResult(name, value) {
   // TODO
+  return `${name} : ${value}`
 }
