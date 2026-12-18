@@ -1,5 +1,8 @@
 // @ts-check
 
+import { createArtifact } from "../fiches-artefacts/artefacts";
+import { isArchiveCode } from "../inventaire-archives/inventaire";
+
 // TODO : importer createArtifact et artifactLabel depuis ../fiches-artefacts/artefacts.js
 // TODO : importer isArchiveCode et normalizeArtifactName depuis ../inventaire-archives/inventaire.js
 
@@ -8,6 +11,13 @@
  */
 export function parseEntry(line) {
   // TODO
+  let [code, name, power] = line.split(";").map(element => element.trim());
+
+  let s = code + name + power;
+
+  if(!isArchiveCode(code)) throw new Error(`Code invalide : ${code}`);
+  if(isNaN(Number(power))) throw new Error(`Puissance invalide : ${name}`);
+  return createArtifact(Number(code.slice(4)), name, Number(power));
 }
 
 /**
@@ -15,6 +25,9 @@ export function parseEntry(line) {
  */
 export function buildRegistry(text) {
   // TODO
+  let array = text.split("\n");
+  let array2 = array.map(element => parseEntry(element));
+  return array2;
 }
 
 /**
